@@ -26,56 +26,56 @@ class ViewsTest extends IntegrationTestCase {
      * @return void
      */
     public function testResourceViewExists(): void {
-        $this->assertTrue(elgg_view_exists('resources/search/index'));
+        $this->assertTrue(\elgg_view_exists('resources/search/index'));
     }
 
     /**
      * @return void
      */
     public function testSearchEntityViewExists(): void {
-        $this->assertTrue(elgg_view_exists('search/entity'));
+        $this->assertTrue(\elgg_view_exists('search/entity'));
     }
 
     /**
      * @return void
      */
     public function testFilterSearchViewExists(): void {
-        $this->assertTrue(elgg_view_exists('filters/search'));
+        $this->assertTrue(\elgg_view_exists('filters/search'));
     }
 
     /**
      * @return void
      */
     public function testObjectListViewExists(): void {
-        $this->assertTrue(elgg_view_exists('lists/search/object'));
+        $this->assertTrue(\elgg_view_exists('lists/search/object'));
     }
 
     /**
      * @return void
      */
     public function testUserListViewExists(): void {
-        $this->assertTrue(elgg_view_exists('lists/search/user'));
+        $this->assertTrue(\elgg_view_exists('lists/search/user'));
     }
 
     /**
      * @return void
      */
     public function testGroupListViewExists(): void {
-        $this->assertTrue(elgg_view_exists('lists/search/group'));
+        $this->assertTrue(\elgg_view_exists('lists/search/group'));
     }
 
     /**
      * @return void
      */
     public function testEntityCssViewExists(): void {
-        $this->assertTrue(elgg_view_exists('search/entity.css'));
+        $this->assertTrue(\elgg_view_exists('search/entity.css'));
     }
 
     /**
      * @return void
      */
     public function testFilterSearchRenders(): void {
-        $output = elgg_view('filters/search', [
+        $output = \elgg_view('filters/search', [
             'query' => 'hello',
             'filter_context' => 'object',
         ]);
@@ -97,7 +97,7 @@ class ViewsTest extends IntegrationTestCase {
             'description' => 'A searchable body containing hello text.',
         ]);
 
-        $output = elgg_view('search/entity', [
+        $output = \elgg_view('search/entity', [
             'entity' => $entity,
             'query' => 'hello',
         ]);
@@ -113,7 +113,7 @@ class ViewsTest extends IntegrationTestCase {
      */
     public function testSearchEntityRendersForUser(): void {
         $user = $this->createUser();
-        $output = elgg_view('search/entity', [
+        $output = \elgg_view('search/entity', [
             'entity' => $user,
             'query' => substr($user->username, 0, 3),
         ]);
@@ -125,7 +125,7 @@ class ViewsTest extends IntegrationTestCase {
      * @return void
      */
     public function testCssExtensionRegistered(): void {
-        $extensions = (array) _elgg_services()->views->getViewList('elgg.css');
+        $extensions = (array) \_elgg_services()->views->getViewList('elgg.css');
         $this->assertContains('search/entity.css', $extensions);
     }
 }

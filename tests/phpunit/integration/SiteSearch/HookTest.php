@@ -34,14 +34,14 @@ class HookTest extends IntegrationTestCase {
             return $value;
         };
 
-        elgg_register_plugin_hook_handler('search_types', 'get_types', $handler);
+        \elgg_register_plugin_hook_handler('search_types', 'get_types', $handler);
 
-        $output = elgg_view('filters/search', [
+        $output = \elgg_view('filters/search', [
             'query' => 'x',
             'filter_context' => 'object',
         ]);
 
-        elgg_unregister_plugin_hook_handler('search_types', 'get_types', $handler);
+        \elgg_unregister_plugin_hook_handler('search_types', 'get_types', $handler);
 
         $this->assertTrue($called, 'search_types,get_types hook should fire when filters/search renders');
         $this->assertIsString($output);
@@ -57,11 +57,11 @@ class HookTest extends IntegrationTestCase {
             return $value;
         };
 
-        elgg_register_plugin_hook_handler('search_types', 'get_types', $handler);
+        \elgg_register_plugin_hook_handler('search_types', 'get_types', $handler);
 
-        $result = elgg_trigger_plugin_hook('search_types', 'get_types', [], ['object', 'user', 'group']);
+        $result = \elgg_trigger_plugin_hook('search_types', 'get_types', [], ['object', 'user', 'group']);
 
-        elgg_unregister_plugin_hook_handler('search_types', 'get_types', $handler);
+        \elgg_unregister_plugin_hook_handler('search_types', 'get_types', $handler);
 
         $this->assertIsArray($result);
         $this->assertContains('custom_type', $result);
@@ -88,14 +88,14 @@ class HookTest extends IntegrationTestCase {
             return $value;
         };
 
-        elgg_register_plugin_hook_handler('subtitle', 'search:object:blog', $handler);
+        \elgg_register_plugin_hook_handler('subtitle', 'search:object:blog', $handler);
 
-        $output = elgg_view('search/entity', [
+        $output = \elgg_view('search/entity', [
             'entity' => $entity,
             'query' => 'hook',
         ]);
 
-        elgg_unregister_plugin_hook_handler('subtitle', 'search:object:blog', $handler);
+        \elgg_unregister_plugin_hook_handler('subtitle', 'search:object:blog', $handler);
 
         $this->assertTrue($called, 'subtitle,search:object:blog hook should fire when rendering search/entity');
         $this->assertStringContainsString('custom_subtitle', $output);
