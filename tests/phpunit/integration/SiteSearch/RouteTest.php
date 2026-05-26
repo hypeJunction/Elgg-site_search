@@ -27,7 +27,7 @@ class RouteTest extends IntegrationTestCase {
      * @return void
      */
     public function testSearchRouteIsRegistered(): void {
-        $routes = _elgg_services()->routes;
+        $routes = \_elgg_services()->routes;
         $route = $routes->get('default:search');
         $this->assertNotNull($route, 'default:search route should be registered');
     }
@@ -36,7 +36,7 @@ class RouteTest extends IntegrationTestCase {
      * @return void
      */
     public function testSearchRouteGeneratesUrl(): void {
-        $url = elgg_generate_url('default:search');
+        $url = \elgg_generate_url('default:search');
         $this->assertIsString($url);
         $this->assertStringContainsString('/search', $url);
     }
@@ -45,7 +45,7 @@ class RouteTest extends IntegrationTestCase {
      * @return void
      */
     public function testSearchRouteAcceptsSearchType(): void {
-        $url = elgg_generate_url('default:search', ['search_type' => 'user']);
+        $url = \elgg_generate_url('default:search', ['search_type' => 'user']);
         $this->assertStringContainsString('/search/user', $url);
     }
 
@@ -53,7 +53,7 @@ class RouteTest extends IntegrationTestCase {
      * @return void
      */
     public function testSearchRouteDefaultSearchTypeIsObject(): void {
-        $routes = _elgg_services()->routes;
+        $routes = \_elgg_services()->routes;
         $route = $routes->get('default:search');
         $this->assertNotNull($route);
         $defaults = $route->getDefaults();
@@ -64,7 +64,7 @@ class RouteTest extends IntegrationTestCase {
      * @return void
      */
     public function testSearchRouteResource(): void {
-        $routes = _elgg_services()->routes;
+        $routes = \_elgg_services()->routes;
         $route = $routes->get('default:search');
         $this->assertNotNull($route);
         $defaults = $route->getDefaults();
