@@ -1,6 +1,5 @@
 {
     "name": "hypejunction/site_search",
-    "version": "3.0.0",
     "type": "elgg-plugin",
     "description": "Geocoder for Elgg",
     "homepage": "http://hypejunction.com",
